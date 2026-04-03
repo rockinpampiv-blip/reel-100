@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インスタ リール冒頭フレーズ100選</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #F0047F;
+    --orange: #FF6B35;
+    --purple: #8B31E8;
+    --yellow: #FFD600;
+    --dark: #0D0D0D;
+    --card-bg: #1A1A1A;
+    --text: #F5F5F5;
+    --muted: #888;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--dark); color: var(--text); font-family: 'Noto Sans JP', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .hero { position: relative; padding: 60px 20px 40px; text-align: center; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(240,4,127,0.18) 0%, rgba(139,49,232,0.12) 40%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-block; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 5px 14px; border-radius: 20px; margin-bottom: 18px; text-transform: uppercase; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px, 10vw, 80px); letter-spacing: 3px; line-height: 1; background: linear-gradient(135deg, #fff 30%, var(--pink) 70%, var(--orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
+  .hero-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; letter-spacing: 0.5px; }
+  .hero-stats { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .stat { background: var(--card-bg); border: 1px solid #2a2a2a; border-radius: 12px; padding: 10px 20px; font-size: 12px; color: var(--muted); }
+  .stat span { display: block; font-size: 22px; font-weight: 900; color: var(--text); line-height: 1.2; }
+  .controls { padding: 24px 20px 16px; max-width: 900px; margin: 0 auto; }
+  .search-wrap { position: relative; margin-bottom: 16px; }
+  .search-wrap input { width: 100%; background: var(--card-bg); border: 1px solid #2a2a2a; border-radius: 12px; padding: 13px 20px 13px 46px; color: var(--text); font-size: 14px; font-family: 'Noto Sans JP', sans-serif; outline: none; transition: border-color 0.2s; }
+  .search-wrap input:focus { border-color: var(--pink); }
+  .search-wrap input::placeholder { color: #555; }
+  .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 16px; opacity: 0.4; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn { background: var(--card-bg); border: 1px solid #2a2a2a; color: var(--muted); padding: 7px 16px; border-radius: 20px; font-size: 12px; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+  .filter-btn:hover { border-color: #444; color: var(--text); }
+  .filter-btn.active { background: linear-gradient(135deg, var(--pink), var(--purple)); border-color: transparent; color: #fff; font-weight: 700; }
+  .count-bar { max-width: 900px; margin: 0 auto; padding: 8px 20px 16px; font-size: 12px; color: var(--muted); }
+  .count-bar strong { color: var(--text); }
+  .grid { max-width: 900px; margin: 0 auto; padding: 0 20px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: var(--card-bg); border: 1px solid #222; border-radius: 16px; padding: 18px; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; animation: fadeUp 0.3s ease both; }
+  .card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--pink), var(--purple)); opacity: 0; transition: opacity 0.2s; border-radius: 16px; }
+  .card:hover { transform: translateY(-3px); border-color: #333; }
+  .card:hover::before { opacity: 0.06; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; position: relative; }
+  .card-cat { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+  .card-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #2a2a2a; line-height: 1; position: relative; }
+  .card-phrase { font-size: 15px; font-weight: 700; line-height: 1.6; margin-bottom: 8px; position: relative; color: var(--text); }
+  .card-tip { font-size: 11px; color: var(--muted); line-height: 1.5; position: relative; }
+  .copy-btn { position: absolute; bottom: 12px; right: 12px; background: #222; border: 1px solid #333; color: var(--muted); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; opacity: 0; transition: all 0.2s; }
+  .card:hover .copy-btn { opacity: 1; }
+  .copy-btn:hover { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .copy-btn.copied { background: #1db954; border-color: #1db954; color: #fff; opacity: 1; }
+  .cat-hook     { background: rgba(240,4,127,0.15); color: var(--pink); }
+  .cat-question { background: rgba(139,49,232,0.15); color: #a855f7; }
+  .cat-empathy  { background: rgba(255,107,53,0.15); color: var(--orange); }
+  .cat-story    { background: rgba(255,214,0,0.15); color: var(--yellow); }
+  .cat-result   { background: rgba(29,185,84,0.15); color: #1db954; }
+  .cat-number   { background: rgba(56,189,248,0.15); color: #38bdf8; }
+  .cat-secret   { background: rgba(251,146,60,0.15); color: #fb923c; }
+  .cat-mistake  { background: rgba(248,113,113,0.15); color: #f87171; }
+  .cat-howto    { background: rgba(52,211,153,0.15); color: #34d399; }
+  .cat-before   { background: rgba(167,139,250,0.15); color: #a78bfa; }
+  .no-results { grid-column: 1/-1; text-align: center; padding: 60px 20px; color: var(--muted); font-size: 14px; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  footer { text-align: center; padding: 20px; font-size: 11px; color: #333; border-top: 1px solid #1a1a1a; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-badge">SNS GUILD</div>
+  <h1>リール冒頭フレーズ<br>100選</h1>
+  <p class="hero-sub">どんなジャンルでも使える。最初の1秒で止めるフレーズ集</p>
+  <div class="hero-stats">
+    <div class="stat"><span>100</span>フレーズ</div>
+    <div class="stat"><span>10</span>カテゴリ</div>
+    <div class="stat"><span>∞</span>コピーOK</div>
+  </div>
+</div>
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="フレーズを検索...">
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-cat="all">すべて</button>
+    <button class="filter-btn" data-cat="hook">🎯 つかみ</button>
+    <button class="filter-btn" data-cat="question">❓ 問いかけ</button>
+    <button class="filter-btn" data-cat="empathy">💬 共感</button>
+    <button class="filter-btn" data-cat="story">📖 ストーリー</button>
+    <button class="filter-btn" data-cat="result">✨ 変化・結果</button>
+    <button class="filter-btn" data-cat="number">🔢 数字</button>
+    <button class="filter-btn" data-cat="secret">🤫 意外性</button>
+    <button class="filter-btn" data-cat="mistake">❌ NG・失敗</button>
+    <button class="filter-btn" data-cat="howto">📝 やり方</button>
+    <button class="filter-btn" data-cat="before">🔄 Before/After</button>
+  </div>
+</div>
+<div class="count-bar" id="countBar">全 <strong>100</strong> 件表示中</div>
+<div class="grid" id="grid"></div>
+<footer>SNS GUILD リール冒頭フレーズ100選</footer>
+<script>
+const phrases = [
+  {id:1,cat:'hook',phrase:'これ知らないと絶対損します',tip:'損失回避の心理で一瞬で止まる定番フック'},
+  {id:2,cat:'hook',phrase:'保存しておいてください',tip:'最初に行動を促すことで視聴継続率が上がる'},
+  {id:3,cat:'hook',phrase:'最後まで見てよかったと思います',tip:'ラストへの期待感を最初に植え付ける'},
+  {id:4,cat:'hook',phrase:'もう悩まなくて大丈夫です',tip:'悩みの解消を即約束して引き込む'},
+  {id:5,cat:'hook',phrase:'これ、ほんとに効きます',tip:'体験談の確信が信頼感を生む'},
+  {id:6,cat:'hook',phrase:'今すぐ使えるので見てください',tip:'即効性の強調でスキップを防ぐ'},
+  {id:7,cat:'hook',phrase:'一生使える内容です',tip:'長期的な価値訴求で保存を促す'},
+  {id:8,cat:'hook',phrase:'これだけ覚えておけばOKです',tip:'シンプルさを約束して不安を取り除く'},
+  {id:9,cat:'hook',phrase:'見逃したら後悔します',tip:'見ない選択肢のリスクを感じさせる'},
+  {id:10,cat:'hook',phrase:'絶対やめてください',tip:'禁止の言葉は反射的に目が止まる'},
+  {id:11,cat:'question',phrase:'これ、やってませんか？',tip:'自分ごとに変換させる最強の問いかけ'},
+  {id:12,cat:'question',phrase:'あなたはどっち派ですか？',tip:'二択でコメント・参加を誘発する'},
+  {id:13,cat:'question',phrase:'なんでだか分かりますか？',tip:'答えを知りたくなって最後まで見てしまう'},
+  {id:14,cat:'question',phrase:'これができてる人、何人いますか？',tip:'希少性を感じさせて達成欲を刺激'},
+  {id:15,cat:'question',phrase:'正直に聞きますね',tip:'誠実な前置きで続きへの信頼感が高まる'},
+  {id:16,cat:'question',phrase:'最近こんな経験ありませんか？',tip:'共通体験の問いかけが共感の入り口に'},
+  {id:17,cat:'question',phrase:'これ知ってたら上級者です',tip:'レベル確認の問いで自分を試したくなる'},
+  {id:18,cat:'question',phrase:'なぜか上手くいかないと感じてませんか？',tip:'漠然とした悩みを言語化することで刺さる'},
+  {id:19,cat:'question',phrase:'同じ悩み持ってる人いませんか？',tip:'仲間意識を作ってコメントを引き出す'},
+  {id:20,cat:'question',phrase:'これ、気になってませんでしたか？',tip:'潜在的な疑問を掘り起こすフレーズ'},
+  {id:21,cat:'empathy',phrase:'わかります、私もそうでした',tip:'過去の自分を重ねることで一気に距離が縮まる'},
+  {id:22,cat:'empathy',phrase:'頑張ってるのに結果が出ない人へ',tip:'努力家の心に直接刺さる呼びかけ'},
+  {id:23,cat:'empathy',phrase:'誰も教えてくれなかったやつです',tip:'情報格差への共感が強い共鳴を生む'},
+  {id:24,cat:'empathy',phrase:'もっと早く知りたかった',tip:'後悔の感情を先に言語化することで共感を呼ぶ'},
+  {id:25,cat:'empathy',phrase:'これ、ずっと言いたかったんです',tip:'本音感・親密感が一気に高まる'},
+  {id:26,cat:'empathy',phrase:'全部一人でやってる人へ',tip:'孤独な状況への共感が刺さる'},
+  {id:27,cat:'empathy',phrase:'完璧じゃなくていいんです',tip:'頑張りすぎてる人の緊張をほぐすフレーズ'},
+  {id:28,cat:'empathy',phrase:'昔の私に届けたかった話です',tip:'自己開示から入ることで共感の土台ができる'},
+  {id:29,cat:'empathy',phrase:'こういうの探してた人いると思って',tip:'ニーズへの共感から始める入り方'},
+  {id:30,cat:'empathy',phrase:'うまくいかなくて当然だったんです',tip:'責任を外に向けることで安心感を与える'},
+  {id:31,cat:'story',phrase:'実はこれ、失敗から気づいたんです',tip:'失敗談からのスタートは親近感が一番高まる'},
+  {id:32,cat:'story',phrase:'ある日突然変わったんですが',tip:'意外な転換点が続きへの興味を引く'},
+  {id:33,cat:'story',phrase:'1年前の私は全然ダメで',tip:'成長ビフォーアフターへの期待感を作る'},
+  {id:34,cat:'story',phrase:'正直に話します',tip:'告白感が誠実さを演出して信頼を生む'},
+  {id:35,cat:'story',phrase:'これを試したら思ってたのと全然違って',tip:'予想外の展開が続きを見たくさせる'},
+  {id:36,cat:'story',phrase:'友達に話したら驚かれたんですけど',tip:'第三者の反応が信憑性と興味を高める'},
+  {id:37,cat:'story',phrase:'もう辞めようと思ってたとき',tip:'どん底からの逆転ストーリーは引き込む力が強い'},
+  {id:38,cat:'story',phrase:'これ言うか迷ったんですけど',tip:'躊躇感の演出が本音への期待を高める'},
+  {id:39,cat:'story',phrase:'3ヶ月前まで全く知らなかったんですが',tip:'短期間の変化は具体的な希望になる'},
+  {id:40,cat:'story',phrase:'初めてやってみた日のことを話します',tip:'エピソード記憶に訴えてリアリティを出す'},
+  {id:41,cat:'result',phrase:'たった1つ変えただけで全然違いました',tip:'小さな変化が大きな結果につながる話は刺さる'},
+  {id:42,cat:'result',phrase:'これだけで本当に変わります',tip:'シンプルな断言が信頼感を生む'},
+  {id:43,cat:'result',phrase:'続けたら想像以上の結果になって',tip:'継続の先の期待感を膨らませる'},
+  {id:44,cat:'result',phrase:'半年で変わったきっかけはこれです',tip:'期間と結果のセットが説得力を上げる'},
+  {id:45,cat:'result',phrase:'これをやる前と後で全然違います',tip:'比較の提示が視聴継続の動機になる'},
+  {id:46,cat:'result',phrase:'毎日続けたらこうなりました',tip:'習慣化の結果を見せることで真似したくなる'},
+  {id:47,cat:'result',phrase:'変わりたいなら見てください',tip:'ターゲットを絞ることで届く人への訴求力が増す'},
+  {id:48,cat:'result',phrase:'正直こんなに変わると思わなかった',tip:'驚きの感情から入ることで期待値が上がる'},
+  {id:49,cat:'result',phrase:'やって損はない内容です',tip:'リスクゼロを伝えることで行動のハードルが下がる'},
+  {id:50,cat:'result',phrase:'これが変わるきっかけになります',tip:'背中を押す言葉が視聴者の行動につながる'},
+  {id:51,cat:'number',phrase:'絶対やるべきことを3つ話します',tip:'奇数はリズムよく読めて記憶に残りやすい'},
+  {id:52,cat:'number',phrase:'今日から使える5つのコツです',tip:'「今日から」の即効性が視聴者の行動を促す'},
+  {id:53,cat:'number',phrase:'やることはたった1つだけです',tip:'少ない数字でハードルを下げて安心感を与える'},
+  {id:54,cat:'number',phrase:'10秒で分かるので見てください',tip:'短時間の約束でスキップを防ぐ'},
+  {id:55,cat:'number',phrase:'これだけで十分！3ステップで解説します',tip:'ステップ数で全体像を先出しすると安心感が生まれる'},
+  {id:56,cat:'number',phrase:'1週間続けたら変わります',tip:'短期間の変化は挑戦意欲を引き出す'},
+  {id:57,cat:'number',phrase:'月1回でいい話です',tip:'頻度の低さがハードルを下げる'},
+  {id:58,cat:'number',phrase:'見るだけで分かる7つのポイントです',tip:'「見るだけ」の簡単さが敷居を下げる'},
+  {id:59,cat:'number',phrase:'ほとんどの人が知らないんですが',tip:'多数派との差別化が好奇心を刺激する'},
+  {id:60,cat:'number',phrase:'2分で分かる内容にまとめました',tip:'時間の明示でスマートに見てもらいやすくなる'},
+  {id:61,cat:'secret',phrase:'これ、本当はあまり言いたくないんですが',tip:'本音感が強い関心を引く最強フレーズのひとつ'},
+  {id:62,cat:'secret',phrase:'実はこれが一番大事だったんです',tip:'意外な真実への期待感を煽る'},
+  {id:63,cat:'secret',phrase:'常識と全然違いました',tip:'思い込みを壊す予告が続きへの興味を作る'},
+  {id:64,cat:'secret',phrase:'知ってる人はもうやってます',tip:'出遅れ感・焦りが行動のきっかけになる'},
+  {id:65,cat:'secret',phrase:'これ知ったとき正直驚きました',tip:'感情的な反応が期待値を上げる'},
+  {id:66,cat:'secret',phrase:'思ってたのと逆でした',tip:'逆説的な予告が一番続きを見たくさせる'},
+  {id:67,cat:'secret',phrase:'ずっと勘違いしてたことがあって',tip:'自分も勘違いしてるかもと思わせる'},
+  {id:68,cat:'secret',phrase:'これ、誰も教えてくれないんですよね',tip:'情報の希少性が視聴の動機になる'},
+  {id:69,cat:'secret',phrase:'実は意味があったんです',tip:'何気ない行動の理由を知りたくなる心理をつく'},
+  {id:70,cat:'secret',phrase:'見た目と全然違いました',tip:'ギャップへの期待感が視聴を引き延ばす'},
+  {id:71,cat:'mistake',phrase:'これ、やってたら今すぐやめてください',tip:'緊急性と警告でスクロールを確実に止める'},
+  {id:72,cat:'mistake',phrase:'やってはいけないことを話します',tip:'禁止事項は知りたい心理が強く働く'},
+  {id:73,cat:'mistake',phrase:'私がやってた最大のミスです',tip:'自己開示の失敗談は親近感を一気に高める'},
+  {id:74,cat:'mistake',phrase:'これをやると逆効果になります',tip:'反直感的な内容は確認したくて止まる'},
+  {id:75,cat:'mistake',phrase:'頑張るほど悪化するやつです',tip:'努力が裏目に出る話は刺さる人が多い'},
+  {id:76,cat:'mistake',phrase:'もったいないことをしてる人へ',tip:'損失回避の感情を刺激するフレーズ'},
+  {id:77,cat:'mistake',phrase:'これをやり続けると大変なことになります',tip:'強い警告で危機感を与える'},
+  {id:78,cat:'mistake',phrase:'正直これは失敗でした',tip:'失敗の告白は誠実さと信頼を同時に生む'},
+  {id:79,cat:'mistake',phrase:'間違えやすいポイントを全部話します',tip:'網羅性のある予告が保存を促す'},
+  {id:80,cat:'mistake',phrase:'これ知らずにずっと損してました',tip:'過去の損失の告白が共感と注目を集める'},
+  {id:81,cat:'howto',phrase:'簡単にできる方法があります',tip:'シンプルさの約束が初心者に一番刺さる'},
+  {id:82,cat:'howto',phrase:'今日からできるので安心してください',tip:'即実践できることが行動のハードルを下げる'},
+  {id:83,cat:'howto',phrase:'やることはこれだけです',tip:'シンプルな一言が不安を解消する'},
+  {id:84,cat:'howto',phrase:'順番通りやれば大丈夫です',tip:'手順の明確さが視聴者を最後まで引き止める'},
+  {id:85,cat:'howto',phrase:'難しくないので見てください',tip:'難易度の低さを明示することで離脱を防ぐ'},
+  {id:86,cat:'howto',phrase:'ゼロから全部説明します',tip:'初心者向けの徹底さをアピールする入り方'},
+  {id:87,cat:'howto',phrase:'真似するだけでOKです',tip:'コピーするだけの簡単さが行動を促す'},
+  {id:88,cat:'howto',phrase:'一緒にやってみましょう',tip:'参加型の声かけで視聴継続率が上がる'},
+  {id:89,cat:'howto',phrase:'手元にあるもので全部できます',tip:'道具不要の手軽さで敷居を下げる'},
+  {id:90,cat:'howto',phrase:'これだけやれば大丈夫です',tip:'安心感と達成感を先出しする入り方'},
+  {id:91,cat:'before',phrase:'1ヶ月前の私と今、全然違います',tip:'変化の期間と実感をセットで伝える'},
+  {id:92,cat:'before',phrase:'こんなに変わるとは思いませんでした',tip:'驚きの感情から引き込む'},
+  {id:93,cat:'before',phrase:'やる前とやった後で比べてみます',tip:'比較への期待感が視聴を最後まで引き延ばす'},
+  {id:94,cat:'before',phrase:'昔の自分に見せたい内容です',tip:'過去の自分との比較で共感を引き出す'},
+  {id:95,cat:'before',phrase:'使う前は半信半疑でした',tip:'正直な疑いから始まる体験談は説得力がある'},
+  {id:96,cat:'before',phrase:'こんな状態からでも変われました',tip:'最悪の状態からの逆転が希望になる'},
+  {id:97,cat:'before',phrase:'続けた結果を正直に見せます',tip:'継続の成果を誠実に見せる信頼感'},
+  {id:98,cat:'before',phrase:'始める前に知っておきたかったことです',tip:'後悔ベースの共感フレーズは刺さりやすい'},
+  {id:99,cat:'before',phrase:'変わりたい人だけ見てください',tip:'ターゲットを絞ることで届く人への訴求力が増す'},
+  {id:100,cat:'before',phrase:'半信半疑でやってみたらこうなりました',tip:'疑いながら試した正直さがリアリティを生む'},
+];
+
+const catLabel = {
+hook:‘つかみ’, question:‘問いかけ’, empathy:‘共感’, story:‘ストーリー’,
+result:‘変化・結果’, number:‘数字’, secret:‘意外性’,
+mistake:‘NG・失敗’, howto:‘やり方’, before:‘Before/After’
+};
+
+let currentCat = ‘all’;
+let searchVal = ‘’;
+
+function render() {
+const grid = document.getElementById(‘grid’);
+const countBar = document.getElementById(‘countBar’);
+const filtered = phrases.filter(p => {
+const catOk = currentCat === ‘all’ || p.cat === currentCat;
+const searchOk = !searchVal || p.phrase.includes(searchVal) || p.tip.includes(searchVal);
+return catOk && searchOk;
+});
+countBar.innerHTML = `全 <strong>${filtered.length}</strong> 件表示中`;
+if (!filtered.length) {
+grid.innerHTML = ‘<div class="no-results">🔍 一致するフレーズが見つかりませんでした</div>’;
+return;
+}
+grid.innerHTML = filtered.map((p, i) => `<div class="card" style="animation-delay:${i * 0.02}s"> <div class="card-top"> <span class="card-cat cat-${p.cat}">${catLabel[p.cat]}</span> <span class="card-num">${String(p.id).padStart(2,'0')}</span> </div> <div class="card-phrase">「${p.phrase}」</div> <div class="card-tip">${p.tip}</div> <button class="copy-btn" onclick="copyPhrase(this, '${p.phrase.replace(/'/g,"\\'")}')">📋</button> </div>`).join(’’);
+}
+
+function copyPhrase(btn, text) {
+navigator.clipboard.writeText(text).then(() => {
+btn.textContent = ‘✓’;
+btn.classList.add(‘copied’);
+setTimeout(() => { btn.textContent = ‘📋’; btn.classList.remove(‘copied’); }, 1500);
+});
+}
+
+document.getElementById(‘searchInput’).addEventListener(‘input’, e => {
+searchVal = e.target.value.trim();
+render();
+});
+
+document.getElementById(‘filters’).addEventListener(‘click’, e => {
+const btn = e.target.closest(’.filter-btn’);
+if (!btn) return;
+document.querySelectorAll(’.filter-btn’).forEach(b => b.classList.remove(‘active’));
+btn.classList.add(‘active’);
+currentCat = btn.dataset.cat;
+render();
+});
+
+render();
+</script>
+
+</body>
+</html>
